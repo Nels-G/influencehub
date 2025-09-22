@@ -1,0 +1,86 @@
+/* HeaderComponent.css */
+
+.HeaderComponent-header {
+  background-color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+.HeaderComponent-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.HeaderComponent-logo {
+  display: flex;
+  align-items: center;
+}
+
+.HeaderComponent-logo-img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+.HeaderComponent-nav {
+  display: flex;
+  align-items: center;
+}
+
+.HeaderComponent-discover-btn {
+  background-color: #dd0707;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 56px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.HeaderComponent-discover-btn:hover {
+  background-color: #c10606;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(221, 7, 7, 0.3);
+}
+
+.HeaderComponent-discover-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(221, 7, 7, 0.3);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .HeaderComponent-container {
+    padding: 0 15px;
+    height: 60px;
+  }
+  
+  .HeaderComponent-logo-img {
+    height: 50px;
+  }
+  
+  .HeaderComponent-discover-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .HeaderComponent-container {
+    padding: 0 10px;
+  }
+  
+  .HeaderComponent-discover-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,386 @@
+/* CallToActionSection.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.CallToActionSection-section {
+  background: #ffffff;
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.CallToActionSection-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    /* Motifs en forme de losanges animés */
+    radial-gradient(circle at 20% 20%, rgba(193, 6, 6, 0.08) 2px, transparent 2px),
+    radial-gradient(circle at 80% 40%, rgba(193, 6, 6, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 40% 80%, rgba(193, 6, 6, 0.05) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 60% 60%, rgba(193, 6, 6, 0.04) 1px, transparent 1px),
+    /* Lignes ondulées */
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 30px,
+      rgba(193, 6, 6, 0.02) 30px,
+      rgba(193, 6, 6, 0.02) 31px,
+      transparent 31px,
+      transparent 60px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(255, 68, 68, 0.03) 40px,
+      rgba(255, 68, 68, 0.03) 41px,
+      transparent 41px,
+      transparent 80px
+    );
+  background-size: 100px 100px, 80px 80px, 120px 120px, 60px 60px, 200px 200px, 150px 150px;
+  animation: CallToActionSection-pattern-move 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes CallToActionSection-pattern-move {
+  0% {
+    background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+  }
+  100% {
+    background-position: 100px 100px, -80px 80px, 120px -120px, -60px 60px, 200px 200px, -150px 150px;
+  }
+}
+
+.CallToActionSection-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.CallToActionSection-container.CallToActionSection-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.CallToActionSection-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 30px;
+  background: linear-gradient(135deg, #c10606, #ff4444);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(193, 6, 6, 0.4);
+  animation: CallToActionSection-pulse 3s ease-in-out infinite;
+}
+
+@keyframes CallToActionSection-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 30px rgba(193, 6, 6, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(193, 6, 6, 0.6);
+  }
+}
+
+.CallToActionSection-icon svg {
+  width: 40px;
+  height: 40px;
+  color: white;
+}
+
+.CallToActionSection-content {
+  margin-bottom: 40px;
+}
+
+.CallToActionSection-title {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #2c3e50;
+  line-height: 1.2;
+  margin-bottom: 40px;
+  text-shadow: none;
+}
+
+.CallToActionSection-highlight {
+  background: linear-gradient(135deg, #c10606, #ff4444);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  position: relative;
+}
+
+.CallToActionSection-highlight::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, #c10606, #ff4444);
+  border-radius: 2px;
+  opacity: 0.7;
+}
+
+.CallToActionSection-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #c10606, #ff4444);
+  color: white;
+  border: none;
+  padding: 18px 35px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(193, 6, 6, 0.3);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.CallToActionSection-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.CallToActionSection-button:hover::before {
+  left: 100%;
+}
+
+.CallToActionSection-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(193, 6, 6, 0.5);
+  background: linear-gradient(135deg, #e01e1e, #ff5555);
+}
+
+.CallToActionSection-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(193, 6, 6, 0.4);
+}
+
+.CallToActionSection-button-text {
+  position: relative;
+  z-index: 1;
+}
+
+.CallToActionSection-button-icon {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.CallToActionSection-button:hover .CallToActionSection-button-icon {
+  transform: translateX(3px);
+}
+
+.CallToActionSection-button-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Éléments décoratifs animés */
+.CallToActionSection-decorative {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.CallToActionSection-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(193, 6, 6, 0.06);
+  animation: CallToActionSection-float 8s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(193, 6, 6, 0.1);
+}
+
+.CallToActionSection-circle-1 {
+  width: 120px;
+  height: 120px;
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+  background: radial-gradient(circle, rgba(193, 6, 6, 0.08) 0%, rgba(255, 68, 68, 0.04) 50%, transparent 70%);
+}
+
+.CallToActionSection-circle-2 {
+  width: 80px;
+  height: 80px;
+  top: 60%;
+  right: 15%;
+  animation-delay: 2s;
+  background: radial-gradient(circle, rgba(255, 68, 68, 0.06) 0%, rgba(193, 6, 6, 0.03) 50%, transparent 70%);
+}
+
+.CallToActionSection-circle-3 {
+  width: 60px;
+  height: 60px;
+  top: 30%;
+  right: 25%;
+  animation-delay: 4s;
+  background: radial-gradient(circle, rgba(193, 6, 6, 0.05) 0%, rgba(255, 68, 68, 0.02) 50%, transparent 70%);
+}
+
+/* Ajout d'étoiles scintillantes */
+.CallToActionSection-decorative::after {
+  content: '✦';
+  position: absolute;
+  top: 15%;
+  right: 10%;
+  font-size: 24px;
+  color: rgba(193, 6, 6, 0.3);
+  animation: CallToActionSection-sparkle 3s ease-in-out infinite;
+}
+
+.CallToActionSection-decorative::before {
+  content: '✧';
+  position: absolute;
+  bottom: 20%;
+  left: 15%;
+  font-size: 18px;
+  color: rgba(255, 68, 68, 0.4);
+  animation: CallToActionSection-sparkle 2.5s ease-in-out infinite reverse;
+}
+
+@keyframes CallToActionSection-sparkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2) rotate(180deg);
+  }
+}
+
+@keyframes CallToActionSection-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+    opacity: 0.1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .CallToActionSection-section {
+    padding: 60px 0;
+  }
+
+  .CallToActionSection-container {
+    padding: 0 16px;
+  }
+
+  .CallToActionSection-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 25px;
+  }
+
+  .CallToActionSection-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .CallToActionSection-title {
+    margin-bottom: 30px;
+  }
+
+  .CallToActionSection-button {
+    padding: 16px 28px;
+    font-size: 1rem;
+    gap: 10px;
+  }
+
+  .CallToActionSection-button-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .CallToActionSection-circle-1 {
+    width: 80px;
+    height: 80px;
+  }
+
+  .CallToActionSection-circle-2 {
+    width: 60px;
+    height: 60px;
+  }
+
+  .CallToActionSection-circle-3 {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .CallToActionSection-section {
+    padding: 50px 0;
+  }
+
+  .CallToActionSection-container {
+    padding: 0 12px;
+  }
+
+  .CallToActionSection-icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 20px;
+  }
+
+  .CallToActionSection-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .CallToActionSection-title {
+    margin-bottom: 25px;
+  }
+
+  .CallToActionSection-button {
+    padding: 14px 24px;
+    font-size: 0.95rem;
+    gap: 8px;
+  }
+
+  .CallToActionSection-button-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
