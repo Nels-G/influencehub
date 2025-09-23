@@ -18,6 +18,10 @@ influencehub/
 ├── influencehub_backend/           # API Django REST
 │   ├── influencehub_backend/       # Configuration Django
 │   │   ├── __pycache__/
+│   │   │   ├── settings.cpython-312.pyc
+│   │   │   ├── urls.cpython-312.pyc
+│   │   │   ├── wsgi.cpython-312.pyc
+│   │   │   └── __init__.cpython-312.pyc
 │   │   ├── settings.py             # Configuration principale
 │   │   ├── urls.py                 # URLs principales
 │   │   ├── wsgi.py                 # Configuration WSGI
@@ -25,7 +29,19 @@ influencehub/
 │   │   └── __init__.py
 │   ├── influencers/                # App Django influenceurs
 │   │   ├── migrations/             # Migrations base de données
+│   │   │   ├── __pycache__/
+│   │   │   │   ├── 0001_initial.cpython-312.pyc
+│   │   │   │   └── __init__.cpython-312.pyc
+│   │   │   ├── 0001_initial.py
+│   │   │   └── __init__.py
 │   │   ├── __pycache__/
+│   │   │   ├── admin.cpython-312.pyc
+│   │   │   ├── apps.cpython-312.pyc
+│   │   │   ├── models.cpython-312.pyc
+│   │   │   ├── serializers.cpython-312.pyc
+│   │   │   ├── urls.cpython-312.pyc
+│   │   │   ├── views.cpython-312.pyc
+│   │   │   └── __init__.cpython-312.pyc
 │   │   ├── models.py               # Modèles de données
 │   │   ├── serializers.py          # Sérialiseurs DRF
 │   │   ├── views.py                # Vues API
@@ -42,24 +58,58 @@ influencehub/
 │   ├── node_modules/               # Dépendances Node.js
 │   ├── public/                     # Fichiers publics
 │   ├── src/                        # Code source React
+│   │   ├── assets/                 # Ressources statiques
+│   │   │   └── react.svg
 │   │   ├── components/             # Composants réutilisables
 │   │   │   ├── CallToActionSection/
+│   │   │   │   ├── CallToActionSection.css
+│   │   │   │   └── CallToActionSection.jsx
 │   │   │   ├── Dashboard/          # Composants dashboard
+│   │   │   │   ├── HeaderAdminComponent/
+│   │   │   │   │   ├── AdminHeader.css
+│   │   │   │   │   └── AdminHeader.jsx
+│   │   │   │   ├── Sidebar/
+│   │   │   │   │   ├── SidebarComponent.css
+│   │   │   │   │   └── SidebarComponent.jsx
+│   │   │   │   ├── StatAdmin/
+│   │   │   │   │   ├── StatAdminComponent.css
+│   │   │   │   │   └── StatAdminComponent.jsx
+│   │   │   │   └── UserList/
+│   │   │   │       ├── UserListe.css
+│   │   │   │       └── UserListe.jsx
 │   │   │   ├── Footer/
 │   │   │   ├── FormComponent/      # Formulaire principal
+│   │   │   │   ├── FormComponent.css
+│   │   │   │   └── FormComponent.jsx
 │   │   │   ├── Header/
+│   │   │   │   ├── HeaderComponent.css
+│   │   │   │   └── HeaderComponent.jsx
 │   │   │   ├── Hero/
+│   │   │   │   ├── HeroComponent.css
+│   │   │   │   └── HeroComponent.jsx
 │   │   │   ├── LandingComponent/
 │   │   │   ├── modal/              # Modales/popups
+│   │   │   │   ├── popup.css
+│   │   │   │   └── popup.jsx
 │   │   │   └── PresentationSection/
+│   │   │       ├── PresentationSection.css
+│   │   │       └── PresentationSection.jsx
+│   │   ├── Contexts/               # Contexts React
+│   │   │   └── SidebarContext.jsx
 │   │   ├── pages/                  # Pages principales
 │   │   │   ├── Dashboard/
+│   │   │   │   └── dashboard/
+│   │   │   │       ├── dashboardPage.css
+│   │   │   │       └── dashboardPage.jsx
 │   │   │   ├── FormPage/
+│   │   │   │   ├── FormPage.css
+│   │   │   │   └── FormPage.jsx
 │   │   │   └── LandingPage/
-│   │   ├── Contexts/               # Contexts React
+│   │   │       ├── LandingPage.css
+│   │   │       └── LandingPage.jsx
 │   │   ├── services/               # Services API
-│   │   │   └── api.js              # Configuration API
-│   │   ├── assets/                 # Ressources statiques
+│   │   │   ├── api.js              # Configuration API
+│   │   │   └── influencerService.js # Service influenceurs
 │   │   ├── App.jsx                 # Composant principal
 │   │   ├── main.jsx                # Point d'entrée
 │   │   └── index.css               # Styles globaux
@@ -152,6 +202,140 @@ yarn-error.log*
 *.tmp
 *.temp
 .cache/
+```
+
+---
+
+## 🔌 Architecture API et Backend
+
+### Endpoints API disponibles
+
+```
+BASE_URL: http://localhost:8000/api/
+
+POST   /api/influencers/     # Créer un nouvel influenceur
+GET    /api/influencers/     # Récupérer tous les influenceurs
+GET    /api/influencers/{id}/ # Récupérer un influenceur par ID
+PUT    /api/influencers/{id}/ # Mettre à jour un influenceur
+DELETE /api/influencers/{id}/ # Supprimer un influenceur
+GET    /api/stats/          # Récupérer les statistiques
+```
+
+### Modèles de données
+
+#### Influencer Model
+```python
+{
+  "id": 1,
+  "first_name": "Nelson",
+  "last_name": "Parfait", 
+  "email": "nelson@example.com",
+  "phone": "+228 12 34 56 78",
+  "country": "Togo",
+  "city": "Lomé",
+  "age_range": "26-30",
+  "main_language": ["fr", "en", "ewe"],
+  "description": "Créateur de contenu tech et lifestyle",
+  "website": "https://nelson.com",
+  "niches": ["Tech", "Lifestyle"],
+  "created_at": "2025-09-23T10:30:00Z",
+  "is_approved": false,
+  "social_networks": [...]
+}
+```
+
+#### SocialNetwork Model
+```python
+{
+  "platform": "Instagram",
+  "handle": "@nelson_tech",
+  "followers": 50000,
+  "engagement": 3.5
+}
+```
+
+### Configuration Django
+
+#### settings.py - Configuration principale
+```python
+# Configuration CORS pour React
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",  # Vite dev server
+    "http://127.0.0.1:5173",
+]
+
+# Configuration base de données
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+
+# Apps installées
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'rest_framework',
+    'corsheaders',
+    'influencers',
+]
+```
+
+#### urls.py - Routage principal
+```python
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('api/', include('influencers.urls')),
+]
+```
+
+### Services Frontend
+
+#### api.js - Configuration Axios
+```javascript
+import axios from 'axios';
+
+const api = axios.create({
+  baseURL: 'http://localhost:8000/api/',
+  timeout: 10000,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+// Intercepteurs pour gestion d'erreurs
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    console.error('API Error:', error);
+    return Promise.reject(error);
+  }
+);
+```
+
+#### influencerService.js - Service métier
+```javascript
+export const influencerService = {
+  createInfluencer: async (data) => {
+    const response = await api.post('/influencers/', data);
+    return response.data;
+  },
+  
+  getAllInfluencers: async () => {
+    const response = await api.get('/influencers/');
+    return response.data;
+  },
+  
+  getStats: async () => {
+    const response = await api.get('/stats/');
+    return response.data;
+  }
+};
 ```
 
 ---
@@ -273,6 +457,317 @@ git stash pop
 
 # Voir les fichiers ignorés
 git status --ignored
+```
+
+---
+
+## 🧪 Tests et Validation
+
+### Tests Backend Django
+
+```bash
+# Lancer tous les tests
+python manage.py test
+
+# Tests avec coverage
+pip install coverage
+coverage run --source='.' manage.py test
+coverage report
+coverage html  # Génère un rapport HTML
+
+# Tests spécifiques
+python manage.py test influencers.tests
+```
+
+### Tests Frontend (si configurés)
+
+```bash
+cd influencehub_frontend
+
+# Tests unitaires
+npm test
+
+# Tests e2e (si Cypress configuré)
+npm run test:e2e
+
+# Coverage
+npm run test:coverage
+```
+
+### Validation manuelle
+
+```bash
+# Test de l'API avec curl
+curl -X POST http://localhost:8000/api/influencers/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "first_name": "Test",
+    "last_name": "User",
+    "email": "test@example.com",
+    "phone": "+228 12 34 56 78",
+    "country": "Togo",
+    "city": "Lomé",
+    "age_range": "26-30",
+    "main_language": ["fr"],
+    "description": "Test description",
+    "niches": ["Tech"],
+    "social_networks": [
+      {
+        "platform": "Instagram",
+        "handle": "@test",
+        "followers": 1000
+      }
+    ]
+  }'
+```
+
+---
+
+## 🔐 Variables d'environnement
+
+### Backend (.env)
+
+Créez un fichier `.env` dans le dossier `influencehub_backend/` :
+
+```env
+# Django
+SECRET_KEY=your-secret-key-here
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+
+# Base de données (si PostgreSQL)
+DB_NAME=influencehub_db
+DB_USER=your_db_user
+DB_PASSWORD=your_db_password
+DB_HOST=localhost
+DB_PORT=5432
+
+# Email (pour les notifications)
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_HOST_USER=your-email@gmail.com
+EMAIL_HOST_PASSWORD=your-app-password
+EMAIL_USE_TLS=True
+DEFAULT_FROM_EMAIL=noreply@influencehub.com
+
+# CORS (pour production)
+CORS_ALLOWED_ORIGINS=https://yourdomain.com,https://www.yourdomain.com
+```
+
+### Frontend (.env)
+
+Créez un fichier `.env` dans le dossier `influencehub_frontend/` :
+
+```env
+# API Configuration
+VITE_API_BASE_URL=http://localhost:8000/api
+VITE_API_TIMEOUT=10000
+
+# App Configuration
+VITE_APP_NAME=InfluenceHub
+VITE_APP_VERSION=1.0.0
+
+# Analytics (si utilisé)
+VITE_GA_TRACKING_ID=your-google-analytics-id
+```
+
+---
+
+## 📊 Base de données
+
+### Migrations Django
+
+```bash
+# Créer une migration après modification des modèles
+python manage.py makemigrations
+
+# Appliquer les migrations
+python manage.py migrate
+
+# Voir l'état des migrations
+python manage.py showmigrations
+
+# Migration spécifique
+python manage.py migrate influencers 0001
+
+# Annuler une migration
+python manage.py migrate influencers 0000  # Revient à l'état initial
+```
+
+### Gestion des données
+
+```bash
+# Créer un superutilisateur
+python manage.py createsuperuser
+
+# Interface admin Django : http://localhost:8000/admin/
+
+# Exporter des données
+python manage.py dumpdata influencers.Influencer --format=json > influencers_backup.json
+
+# Importer des données
+python manage.py loaddata influencers_backup.json
+
+# Shell Django pour manipulation directe
+python manage.py shell
+>>> from influencers.models import Influencer
+>>> influencers = Influencer.objects.all()
+>>> print(influencers.count())
+```
+
+---
+
+## 🌐 Configuration de production
+
+### Settings de production
+
+Créez `settings_production.py` :
+
+```python
+from .settings import *
+import os
+
+DEBUG = False
+ALLOWED_HOSTS = ['yourdomain.com', 'www.yourdomain.com']
+
+# Base de données PostgreSQL
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.getenv('DB_NAME'),
+        'USER': os.getenv('DB_USER'),
+        'PASSWORD': os.getenv('DB_PASSWORD'),
+        'HOST': os.getenv('DB_HOST', 'localhost'),
+        'PORT': os.getenv('DB_PORT', '5432'),
+    }
+}
+
+# Sécurité
+SECURE_BROWSER_XSS_FILTER = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = 'DENY'
+SECURE_HSTS_SECONDS = 31536000
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+```
+
+### Docker (optionnel)
+
+#### Dockerfile.backend
+```dockerfile
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY . .
+
+EXPOSE 8000
+
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+```
+
+#### Dockerfile.frontend
+```dockerfile
+FROM node:18-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+RUN npm run build
+
+FROM nginx:alpine
+COPY --from=0 /app/dist /usr/share/nginx/html
+
+EXPOSE 80
+```
+
+#### docker-compose.yml
+```yaml
+version: '3.8'
+
+services:
+  backend:
+    build: ./influencehub_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=True
+    volumes:
+      - ./influencehub_backend:/app
+
+  frontend:
+    build: ./influencehub_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: influencehub_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+```
+
+---
+
+## 📈 Monitoring et Logs
+
+### Logs Django
+
+```python
+# Dans settings.py
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'file': {
+            'level': 'INFO',
+            'class': 'logging.FileHandler',
+            'filename': 'django.log',
+        },
+        'console': {
+            'level': 'DEBUG',
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['file', 'console'],
+            'level': 'INFO',
+            'propagate': True,
+        },
+        'influencers': {
+            'handlers': ['file', 'console'],
+            'level': 'DEBUG',
+            'propagate': True,
+        },
+    },
+}
+```
+
+### Commandes de surveillance
+
+```bash
+# Surveiller les logs en temps réel
+tail -f django.log
+
+# Surveiller les performances
+python manage.py runserver --verbosity=2
+
+# Vérifier la santé de l'application
+curl -f http://localhost:8000/api/stats/ || echo "API down"
 ```
 
 ---
