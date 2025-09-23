@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './CallToActionSection.css';
 
 const CallToActionSection = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -19,6 +21,10 @@ const CallToActionSection = () => {
 
     return () => observer.disconnect();
   }, []);
+
+  const handleButtonClick = () => {
+    navigate('/soumettre-profil');
+  };
 
   return (
     <section className="CallToActionSection-section">
@@ -42,7 +48,7 @@ const CallToActionSection = () => {
           </h2>
           
           {/* Bouton CTA */}
-          <button className="CallToActionSection-button">
+          <button className="CallToActionSection-button" onClick={handleButtonClick}>
             <span className="CallToActionSection-button-text">Soumettre mon profil maintenant</span>
             <div className="CallToActionSection-button-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

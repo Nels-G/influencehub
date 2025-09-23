@@ -1,0 +1,162 @@
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 2rem;
+  z-index: 10000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.popup-overlay.popup-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.popup-container {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  min-width: 350px;
+  max-width: 450px;
+  overflow: hidden;
+  transform: translateY(-20px);
+  transition: transform 0.3s ease;
+}
+
+.popup-overlay.popup-visible .popup-container {
+  transform: translateY(0);
+}
+
+.popup-content {
+  display: flex;
+  align-items: center;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.popup-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.popup-success .popup-icon {
+  background-color: #10b981;
+  color: white;
+}
+
+.popup-error .popup-icon {
+  background-color: #ef4444;
+  color: white;
+}
+
+.popup-warning .popup-icon {
+  background-color: #f59e0b;
+  color: white;
+}
+
+.popup-message {
+  flex: 1;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #374151;
+  font-weight: 500;
+}
+
+.popup-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.popup-close:hover {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+.popup-progress {
+  width: 100%;
+  height: 4px;
+  background-color: #f3f4f6;
+}
+
+.popup-progress-bar {
+  height: 100%;
+  width: 100%;
+  animation: progressBar 4s linear forwards;
+}
+
+.popup-success .popup-progress-bar {
+  background-color: #10b981;
+}
+
+.popup-error .popup-progress-bar {
+  background-color: #ef4444;
+}
+
+.popup-warning .popup-progress-bar {
+  background-color: #f59e0b;
+}
+
+@keyframes progressBar {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .popup-overlay {
+    padding: 1rem;
+  }
+  
+  .popup-container {
+    min-width: auto;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .popup-content {
+    padding: 1.25rem;
+  }
+  
+  .popup-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+    margin-right: 0.75rem;
+  }
+  
+  .popup-message {
+    font-size: 0.9rem;
+  }
+}

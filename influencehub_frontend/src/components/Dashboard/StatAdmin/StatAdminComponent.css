@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --StatAdminComponent-primary: #7B1E1E;
+  --StatAdminComponent-secondary: #333333;
+  --StatAdminComponent-accent: #dcb45a;
+  --StatAdminComponent-text-primary: #1f2937;
+  --StatAdminComponent-text-secondary: #6b7280;
+  --StatAdminComponent-text-muted: #9ca3af;
+  --StatAdminComponent-background: #f8fafc;
+  --StatAdminComponent-white: #ffffff;
+  --StatAdminComponent-border: #e5e7eb;
+  --StatAdminComponent-shadow: 0 2px 4px rgba(123, 30, 30, 0.1);
+  --StatAdminComponent-shadow-sm: 0 1px 2px rgba(123, 30, 30, 0.05);
+  --StatAdminComponent-radius: 0.5rem;
+  
+  /* Couleurs des cartes avec vos nouvelles couleurs */
+  --StatAdminComponent-primary-bg: #fdf2f2;
+  --StatAdminComponent-secondary-bg: #f3f4f6;
+  --StatAdminComponent-accent-bg: #fefce8;
+}
+
+.StatAdminComponent-container {
+  padding: 1rem;
+  background: var(--StatAdminComponent-background);
+  font-family: 'Poppins', sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Section des statistiques */
+.StatAdminComponent-stats-section {
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.StatAdminComponent-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.StatAdminComponent-stat-card {
+  background: var(--StatAdminComponent-white);
+  border-radius: var(--StatAdminComponent-radius);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  border: 1px solid var(--StatAdminComponent-border);
+  box-shadow: var(--StatAdminComponent-shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.StatAdminComponent-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(123, 30, 30, 0.1);
+}
+
+.StatAdminComponent-stat-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.StatAdminComponent-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--StatAdminComponent-white);
+  flex-shrink: 0;
+}
+
+.StatAdminComponent-stat-card.primary .StatAdminComponent-stat-icon {
+  background: linear-gradient(135deg, var(--StatAdminComponent-primary), #9b2c2c);
+}
+
+.StatAdminComponent-stat-card.secondary .StatAdminComponent-stat-icon {
+  background: linear-gradient(135deg, var(--StatAdminComponent-secondary), #4b5563);
+}
+
+.StatAdminComponent-stat-card.accent .StatAdminComponent-stat-icon {
+  background: linear-gradient(135deg, var(--StatAdminComponent-accent), #f59e0b);
+}
+
+.StatAdminComponent-stat-info {
+  flex: 1;
+}
+
+.StatAdminComponent-stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--StatAdminComponent-text-primary);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.StatAdminComponent-stat-label {
+  font-size: 0.875rem;
+  color: var(--StatAdminComponent-text-secondary);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* Effet de fond coloré subtil */
+.StatAdminComponent-stat-card.primary::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 60px;
+  height: 60px;
+  background: var(--StatAdminComponent-primary-bg);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.StatAdminComponent-stat-card.secondary::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 60px;
+  height: 60px;
+  background: var(--StatAdminComponent-secondary-bg);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.StatAdminComponent-stat-card.accent::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 60px;
+  height: 60px;
+  background: var(--StatAdminComponent-accent-bg);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .StatAdminComponent-container {
+    padding: 0.75rem;
+  }
+  
+  .StatAdminComponent-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .StatAdminComponent-stat-card {
+    padding: 1.25rem;
+  }
+  
+  .StatAdminComponent-stat-content {
+    gap: 0.75rem;
+  }
+  
+  .StatAdminComponent-stat-icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .StatAdminComponent-stat-number {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .StatAdminComponent-stat-number {
+    font-size: 1.5rem;
+  }
+  
+  .StatAdminComponent-stat-icon {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .StatAdminComponent-stat-card {
+    padding: 1rem;
+  }
+}
