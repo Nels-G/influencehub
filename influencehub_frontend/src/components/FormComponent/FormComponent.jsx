@@ -3,7 +3,7 @@ import { User, Mail, Phone, MapPin, Hash, Globe, Users, Heart, Instagram, Youtub
 import { useNavigate } from 'react-router-dom'; // Import du hook de navigation
 import './FormComponent.css';
 import Popup from '../modal/popup';
-import { influencerService } from '../../services/api';
+import influencerService from '../../services/influencerService';
 
 const FormComponent = () => {
   const navigate = useNavigate(); // Hook pour la navigation

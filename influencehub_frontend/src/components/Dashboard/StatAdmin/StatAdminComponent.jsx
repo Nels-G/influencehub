@@ -1,13 +1,71 @@
 import React, { useState, useEffect } from 'react';
 import './StatAdminComponent.css';
+import influencerService from '../../../services/influencerService';
 
 const StatAdminComponent = () => {
-  // Données simulées - statistiques influenceurs
+  // État pour les statistiques
   const [stats, setStats] = useState({
-    totalInfluenceurs: 156,
-    totalUtilisateurs: 289,
-    totalContrats: 42
+    totalInfluenceurs: 0,
+    totalUtilisateurs: 0,
+    totalContrats: 0
   });
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // Charger les statistiques au montage du composant
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        
+        const data = await influencerService.getStats();
+        
+        setStats({
+          totalInfluenceurs: data.total_influencers || 0,
+          totalUtilisateurs: data.total_users || 0,
+          totalContrats: data.total_contracts || 0
+        });
+        
+      } catch (err) {
+        console.error('Erreur lors du chargement des stats:', err);
+        setError('Impossible de charger les statistiques');
+        
+        // Garder les valeurs par défaut en cas d'erreur
+        setStats({
+          totalInfluenceurs: 0,
+          totalUtilisateurs: 0,
+          totalContrats: 0
+        });
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchStats();
+  }, []);
+
+  // Fonction pour actualiser les stats
+  const refreshStats = async () => {
+    try {
+      setLoading(true);
+      const data = await influencerService.getStats();
+      
+      setStats({
+        totalInfluenceurs: data.total_influencers || 0,
+        totalUtilisateurs: data.total_users || 0,
+        totalContrats: data.total_contracts || 0
+      });
+      
+      setError(null);
+    } catch (err) {
+      console.error('Erreur lors du rafraîchissement:', err);
+      setError('Erreur lors du rafraîchissement');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // Formater les nombres avec séparateurs
   const formatNumber = (num) => {
@@ -16,8 +74,25 @@ const StatAdminComponent = () => {
 
   return (
     <div className="StatAdminComponent-container">
-      {/* Section des statistiques */}
       <div className="StatAdminComponent-stats-section">
+        <div className="StatAdminComponent-header">
+          <h2>Statistiques</h2>
+          <button 
+            onClick={refreshStats} 
+            disabled={loading}
+            className="StatAdminComponent-refresh-btn"
+          >
+            {loading ? 'Chargement...' : 'Actualiser'}
+          </button>
+        </div>
+
+        {/* Affichage d'erreur */}
+        {error && (
+          <div className="StatAdminComponent-error">
+            {error}
+          </div>
+        )}
+
         <div className="StatAdminComponent-stats-grid">
           <div className="StatAdminComponent-stat-card primary">
             <div className="StatAdminComponent-stat-content">
@@ -27,7 +102,9 @@ const StatAdminComponent = () => {
                 </svg>
               </div>
               <div className="StatAdminComponent-stat-info">
-                <div className="StatAdminComponent-stat-number">{formatNumber(stats.totalInfluenceurs)}</div>
+                <div className="StatAdminComponent-stat-number">
+                  {loading ? '...' : formatNumber(stats.totalInfluenceurs)}
+                </div>
                 <div className="StatAdminComponent-stat-label">Influenceurs Total</div>
               </div>
             </div>
@@ -42,7 +119,9 @@ const StatAdminComponent = () => {
                 </svg>
               </div>
               <div className="StatAdminComponent-stat-info">
-                <div className="StatAdminComponent-stat-number">{formatNumber(stats.totalUtilisateurs)}</div>
+                <div className="StatAdminComponent-stat-number">
+                  {loading ? '...' : formatNumber(stats.totalUtilisateurs)}
+                </div>
                 <div className="StatAdminComponent-stat-label">Utilisateurs Total</div>
               </div>
             </div>
@@ -57,7 +136,9 @@ const StatAdminComponent = () => {
                 </svg>
               </div>
               <div className="StatAdminComponent-stat-info">
-                <div className="StatAdminComponent-stat-number">{formatNumber(stats.totalContrats)}</div>
+                <div className="StatAdminComponent-stat-number">
+                  {loading ? '...' : formatNumber(stats.totalContrats)}
+                </div>
                 <div className="StatAdminComponent-stat-label">Total Contrat</div>
               </div>
             </div>
